@@ -1,0 +1,9 @@
+{
+  "name": "portfolio-yuri",
+  "version": "2.0.0",
+  "private": true,
+  "description": "Portfólio – Yuri Gonçalves de Souza",
+  "scripts": {
+    "dev": "npx --yes serve public"
+  }
+}
