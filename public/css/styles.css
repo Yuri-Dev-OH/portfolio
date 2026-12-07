@@ -37,6 +37,7 @@
     --shadow-med: 0px 1px 2px hsl(0 63% 18% / 0.1), 0px 2px 12px hsl(0 63% 18% / 0.12);
 
     /* Espaçamento (escala de 4px) */
+    --spacing-1: 0.25rem;
     --spacing-2: 0.5rem;
     --spacing-3: 0.75rem;
     --spacing-4: 1rem;
@@ -496,6 +497,106 @@ section { padding: 100px 0; }
     transition: .25s ease;
 }
 .btn-proj:hover { background: var(--color-accent-hover); color: var(--color-on-accent); transform: translateY(-1px); box-shadow: var(--shadow-low); }
+
+/* ── Detalhes do projeto (modal + sanfona) ──────────────── */
+.proj-acoes { display: flex; flex-wrap: wrap; gap: var(--spacing-2); }
+.btn-detalhes {
+    background: transparent;
+    border: 1px solid var(--color-accent);
+    color: var(--color-text-accent);
+    border-radius: var(--radius-element);
+    padding: 9px 18px;
+    font-weight: 600;
+    font-size: .9rem;
+    transition: .25s ease;
+}
+.btn-detalhes:hover { background: var(--color-accent); color: var(--color-on-accent); }
+
+.modal-content {
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-page);
+    box-shadow: var(--shadow-med);
+    background: var(--color-background-surface);
+}
+.modal-header { border-bottom: 1px solid var(--color-border); padding: var(--spacing-6) var(--spacing-8); }
+.modal-body { padding: var(--spacing-6) var(--spacing-8) var(--spacing-8); }
+.modal-title { font-family: var(--font-serif); font-size: 1.35rem; font-weight: 700; }
+
+.accordion {
+    --bs-accordion-border-color: var(--color-border);
+    --bs-accordion-border-radius: var(--radius-container);
+    --bs-accordion-inner-border-radius: calc(var(--radius-container) - 1px);
+    --bs-accordion-btn-color: var(--color-text-primary);
+    --bs-accordion-bg: var(--color-background-surface);
+    --bs-accordion-active-color: var(--color-text-accent);
+    --bs-accordion-active-bg: var(--color-accent-muted);
+    --bs-accordion-btn-focus-box-shadow: none;
+    --bs-accordion-btn-active-icon: url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' fill='%237F1D1D'%3e%3cpath fill-rule='evenodd' d='M1.646 4.646a.5.5 0 0 1 .708 0L8 10.293l5.646-5.647a.5.5 0 0 1 .708.708l-6 6a.5.5 0 0 1-.708 0l-6-6a.5.5 0 0 1 0-.708z'/%3e%3c/svg%3e");
+    display: flex;
+    flex-direction: column;
+    gap: var(--spacing-2);
+}
+.accordion-item { border-radius: var(--radius-container); overflow: hidden; border: 1px solid var(--color-border); }
+.accordion-button { font-weight: 600; padding: var(--spacing-4) var(--spacing-6); }
+.accordion-button:focus-visible { outline: var(--focus-outline-width) var(--focus-outline-style) var(--focus-outline-color); outline-offset: -2px; }
+.accordion-body { color: var(--color-text-secondary); padding: var(--spacing-4) var(--spacing-6) var(--spacing-6); }
+.detalhe-lista { margin: 0; padding-left: var(--spacing-6); }
+.detalhe-lista li + li { margin-top: var(--spacing-4); }
+.detalhe-lista p { margin: var(--spacing-1) 0 0; }
+.detalhe-periodo { color: var(--color-text-secondary); font-size: .85rem; margin-left: var(--spacing-2); }
+
+/* ── Hard e soft skills dentro do modal ──────────────────── */
+.hard-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: var(--spacing-3); }
+.hard-item {
+    display: flex;
+    flex-direction: column;
+    gap: var(--spacing-1);
+    padding: var(--spacing-4);
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-element);
+    background: var(--color-background-body);
+}
+.hard-nome { font-weight: 600; color: var(--color-text-primary); }
+.hard-desc { font-size: .9rem; }
+
+.soft-item {
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-element);
+    background: var(--color-background-surface);
+}
+.soft-item + .soft-item { margin-top: var(--spacing-2); }
+.soft-item[open] { border-color: var(--color-border-emphasized); }
+.soft-item summary {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: var(--spacing-4);
+    padding: var(--spacing-3) var(--spacing-4);
+    font-weight: 600;
+    color: var(--color-text-primary);
+    cursor: pointer;
+    list-style: none;
+}
+.soft-item summary::-webkit-details-marker { display: none; }
+.soft-item summary::after { content: '+'; color: var(--color-accent); font-size: 1.25rem; line-height: 1; }
+.soft-item[open] summary::after { content: '\2212'; }
+.soft-item summary:focus-visible { outline: var(--focus-outline-width) var(--focus-outline-style) var(--focus-outline-color); outline-offset: -2px; }
+.soft-corpo { padding: 0 var(--spacing-4) var(--spacing-4); }
+.soft-corpo p { margin: 0 0 var(--spacing-3); }
+.soft-corpo p:last-child { margin-bottom: 0; }
+.soft-corpo b {
+    display: block;
+    margin-bottom: var(--spacing-1);
+    font-size: .75rem;
+    font-weight: 600;
+    letter-spacing: .06em;
+    text-transform: uppercase;
+    color: var(--color-text-accent);
+}
+
+@media (max-width: 576px) {
+    .hard-grid { grid-template-columns: 1fr; }
+}
 
 /* ── Cursos ──────────────────────────────────────────────── */
 .curso-card {
