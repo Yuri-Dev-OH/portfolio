@@ -671,3 +671,13 @@ section { padding: 100px 0; }
     .tech-grupo { flex-wrap: wrap; justify-content: flex-start; gap: var(--spacing-6); }
     .tech-grupo[aria-hidden="true"] { display: none; }
 }
+
+.competencia-sub {
+    font-family: var(--font-sans);
+    font-size: 0.8125rem;
+    font-weight: 600;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--color-accent);
+    margin-bottom: var(--spacing-4);
+}
